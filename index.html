@@ -95,8 +95,30 @@ main{padding:28px 32px 40px}.quick{grid-template-columns:repeat(3,1fr)}.tiles{gr
 @media(min-width:800px){.topb{display:flex;align-items:center;gap:12px;position:sticky;top:0;margin:-28px -32px 16px;padding:0 32px;height:64px;z-index:3;background:rgba(18,18,18,var(--o,0))}
 .card{width:182px;padding:16px;background:#181818}.card:hover{background:#282828}.shelf{gap:16px}.alb{display:block}.th{display:flex}.row{height:56px}.row .art{width:40px;height:40px}.quick .art{width:80px;height:80px}.quick button{border-radius:4px;font-size:16px}
 #bar .bc{max-width:722px;width:100%;justify-self:center}#bar .pc{width:36px;height:36px}#bar .pc svg{width:18px;height:18px}#bar .ctrls{gap:18px}#bar .ctrls svg{width:18px;height:18px}#bar .bseek{font-size:11px}}
+
+.sw svg{animation:swap .32s var(--ease)}@keyframes swap{from{transform:scale(.5) rotate(-24deg);opacity:.3}}
+main.in .row{animation:in .45s var(--ease) both;animation-delay:calc(var(--i)*28ms)}
+.pillg{background:#1f1f1f;padding:8px 14px;border-radius:20px;font-weight:700;font-size:14px;gap:6px}.pillg:hover{background:#2a2a2a;transform:scale(1.03)}
+.lh b{font-size:16px;padding-left:6px}.chips.sm{margin:14px 0 10px}.lrow.act{background:rgba(255,255,255,.1)}.art.circ{border-radius:50%}.card.circ .art{border-radius:50%}
+.sh{display:flex;justify-content:space-between;align-items:baseline}.sa{color:var(--mu);font-weight:700;font-size:14px}.sa:hover{color:#fff;text-decoration:underline}.sec{letter-spacing:-.03em}
+.tile{position:relative;height:100px}.tr{position:absolute;right:-10px;bottom:-6px;width:64px;height:64px;border-radius:4px;background:center/cover;transform:rotate(25deg);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.dt,.du{display:none;color:var(--mu);font-size:14px}.dt{width:150px}.du{width:60px;text-align:right}
+#top{display:none;position:fixed;top:0;left:0;right:0;height:64px;padding:0 16px;grid-template-columns:1fr minmax(0,620px) 1fr;align-items:center;gap:16px;z-index:6;background:#000}
+.logo{width:32px;height:32px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;padding-left:2px}
+.tc{display:flex;gap:8px}.hb{width:48px;height:48px;border-radius:50%;background:#1f1f1f;flex:none}.hb:hover{background:#2a2a2a;transform:scale(1.05)}
+.sb{flex:1;display:flex;align-items:center;gap:10px;height:48px;background:#1f1f1f;border-radius:24px;padding:0 16px;color:#b3b3b3;transition:background .2s,box-shadow .2s}.sb:hover{background:#2a2a2a}.sb:focus-within{box-shadow:0 0 0 2px #fff}
+.sb input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:15px}
+#rp{display:none;width:clamp(280px,21vw,420px);background:var(--bg);border-radius:10px;padding:16px;overflow:auto;flex:none}.rpt{font-weight:700;margin-bottom:6px}
+#rp .rpa{width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin:12px 0 16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}.rpc{background:#1f1f1f;border-radius:8px;padding:16px;margin-top:20px}.sub2{color:var(--mu);font-size:14px}
+#sheet.anch{background:transparent;display:none}#sheet.anch.show{display:block}#sheet.anch>div{position:absolute;width:280px;max-width:none;border-radius:6px;background:#282828;padding:4px;max-height:420px;box-shadow:0 16px 24px rgba(0,0,0,.5);animation:fade .12s}
+#sheet.anch h4{display:none}#sheet.anch button{padding:11px 12px;font-size:14px;font-weight:500;border-radius:3px;gap:12px}
+@media(min-width:800px){#top{display:grid}#app{padding:64px 8px 8px}#side{width:clamp(280px,21vw,420px)}.hh,input.s{display:none}main{padding-top:24px}.topb{margin:-24px -32px 16px}
+.quick{grid-template-columns:repeat(4,1fr);gap:8px}.quick .art{width:48px;height:48px}.quick button{height:48px;font-size:14px;background:rgba(255,255,255,.08)}.quick button:hover{background:rgba(255,255,255,.16)}.quick .fab{width:32px;height:32px;margin-top:-16px;right:8px}
+.card{padding:12px;background:transparent;width:184px}.card:hover{background:#1f1f1f}.dt,.du{display:block}.th .td{width:150px}.th .tu{width:60px;display:flex;justify-content:flex-end}
+.ph h1{font-size:clamp(40px,7vw,96px);font-weight:900;letter-spacing:-.04em}.row:hover{background:rgba(255,255,255,.1)}.tile{height:120px;font-size:20px}}
+@media(min-width:1200px){body.has.rpon #rp{display:block}}
 </style></head><body>
-<div id="app"><nav id="side"></nav><main id="main"></main></div>
+<header id="top"></header><div id="app"><nav id="side"></nav><main id="main"></main><aside id="rp"></aside></div>
 <div id="mini"></div><div id="tabs"></div><div id="bar"></div><div id="np"></div>
 <div id="sheet"><div id="sheetin"></div></div><input type="file" id="pick" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg" multiple hidden>
 <script>
@@ -114,6 +136,7 @@ shuffle:`<path ${S} d="M3 7h3.6c1.8 0 3 .8 4 2.4l2.8 4.4c1 1.6 2.2 2.4 4 2.4H21M
 repeat:`<path ${S} d="M17 3l3.5 3.5L17 10M3.5 12v-1.5a4 4 0 0 1 4-4h13M7 21l-3.5-3.5L7 14M20.5 12v1.5a4 4 0 0 1-4 4h-13"/>`,
 add:`<circle cx="12" cy="12" r="9.5" ${S}/><path ${S} d="M12 7.5v9M7.5 12h9"/>`,
 added:'<circle cx="12" cy="12" r="10"/><path fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.3"/>',
+panel:`<rect x="3" y="4" width="18" height="16" rx="2" ${S}/><path ${S} d="M15 4v16"/>`,expand:`<path ${S} d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>`,clock:`<circle cx="12" cy="12" r="9" ${S}/><path ${S} d="M12 7v5l3 2"/>`,
 more:'<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>',
 queue:`<path ${S} d="M3 6h13M3 12h13M3 18h7"/><path d="M15.5 14.5v6l5-3z"/>`,
 down:`<path ${S} d="m6 9 6 6 6-6"/>`,back:`<path ${S} d="m15 5-7 7 7 7"/>`,plus:`<path ${S} d="M12 4.5v15M4.5 12h15"/>`,check:`<path ${S} d="m5 12.5 4.5 4.5L19 7.5"/>`,
@@ -130,7 +153,8 @@ const put=async(s,v)=>req((await tx(s,'readwrite')).put(v));
 const del=async(s,k)=>req((await tx(s,'readwrite')).delete(k));
 const all=async s=>req((await tx(s)).getAll());
 // ---------- state ----------
-let ctx='Your Library',hist=[],hi=-1,navOnly=false,chip='all',songs=[],lists=[],view='songs',openList=null,q='',queue=[],qi=-1,shuffle=false,repeat=false,curUrl=null,shown=null,seeking=false,sleepT=null;
+let lastPl=null,lc='',ctx='Your Library',hist=[],hi=-1,navOnly=false,chip='all',songs=[],lists=[],view='songs',openList=null,q='',queue=[],qi=-1,shuffle=false,repeat=false,curUrl=null,shown=null,seeking=false,sleepT=null;
+let cx=0,cy=0;addEventListener('pointerdown',e=>{cx=e.clientX;cy=e.clientY},true);
 const au=new Audio();au.preload='auto';
 const $=id=>document.getElementById(id),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
@@ -141,6 +165,10 @@ const setR=(el,v)=>{el.value=v;el.style.setProperty('--p',v/10+'%')};
 const tints={};const tint=s=>new Promise(ok=>{if(!s||!s.art)return ok('#3d3d3d');if(tints[s.id])return ok(tints[s.id]);const i=new Image();
   i.onerror=()=>ok('#3d3d3d');i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(i,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let t=0;
   for(let k=0;k<d.length;k+=4)t+=d[k]+d[k+1]+d[k+2];const v=Math.max(52,Math.min(112,Math.round(t/192/3*.7)));ok(tints[s.id]=`rgb(${v},${v},${v})`)}catch(e){ok('#3d3d3d')}};i.src=artUrl(s)});
+const ago=t=>{const d=(Date.now()-t)/864e5;return d<1?'Today':d<2?'Yesterday':d<7?Math.floor(d)+' days ago':d<30?Math.floor(d/7)+' weeks ago':Math.floor(d/30)+' months ago'};
+const getDur=f=>new Promise(ok=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=()=>{ok(a.duration);URL.revokeObjectURL(u)};a.onerror=()=>ok(0);setTimeout(()=>ok(0),4000);a.src=u});
+const artists=()=>{const m=new Map();songs.forEach(s=>{const a=m.get(s.artist);if(!a||(!a.art&&s.art))m.set(s.artist,s)});return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))};
+function goArtist(n){q=n;view='search';openList=null;render()}
 const liked=s=>lists.find(l=>l.id==='liked')?.ids.includes(s.id);
 // ---------- ID3 tags ----------
 async function readTags(file){
@@ -160,7 +188,7 @@ async function readTags(file){
         t.art=new Blob([d.subarray(i)],{type:mime.includes('/')?mime:'image/jpeg'})}
       p+=10+sz}}catch(e){}
   return t}
-async function importFiles(files){for(const f of files){const t=await readTags(f);await put('songs',{id:uid(),...t,file:f,added:Date.now()})}await load();render(true)}
+async function importFiles(files){for(const f of files){const t=await readTags(f);await put('songs',{id:uid(),...t,file:f,dur:await getDur(f),added:Date.now()})}await load();render(true)}
 // ---------- playback ----------
 function play(list,i,name){ctx=name||'Your Library';queue=list.slice();qi=i;load1()}
 function load1(){const s=queue[qi];if(!s)return;
@@ -177,7 +205,7 @@ function qAdd(s,next){if(!queue.length)return play([s],0);if(next)queue.splice(q
 function sleep(min){clearTimeout(sleepT);sleepT=null;if(min)sleepT=setTimeout(()=>{au.pause();sleepT=null;ui()},min*6e4);ui()}
 async function toggleLike(s){const l=lists.find(x=>x.id==='liked');l.ids=liked(s)?l.ids.filter(i=>i!==s.id):[...l.ids,s.id];await put('lists',l);ui();render(true);
   document.querySelectorAll('.addb').forEach(b=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')})}
-au.onended=()=>step(1);au.onplay=au.onpause=ui;
+au.onloadedmetadata=()=>{const s=queue[qi];if(s&&!s.dur&&isFinite(au.duration)){s.dur=au.duration;put('songs',s)}};au.onended=()=>step(1);au.onplay=au.onpause=ui;
 au.ontimeupdate=()=>{const d=au.duration,c=au.currentTime,p=d?c/d:0;$('m_p').style.width=p*100+'%';
   if(!seeking){setR($('n_seek'),p*1000);setR($('b_seek'),p*1000)}
   ['n_','b_'].forEach(x=>{$(x+'t1').textContent=fmt(c);$(x+'t2').textContent=d?fmt(d):'0:00'})};
@@ -185,7 +213,8 @@ if('mediaSession'in navigator){const m=navigator.mediaSession;m.setActionHandler
 // ---------- sheet ----------
 function sheet(title,items){const s=$('sheet'),b=$('sheetin');b.innerHTML=`<h4>${esc(title)}</h4>`;
   items.forEach(([l,fn,c,i])=>{const x=document.createElement('button');x.className=c||'';x.innerHTML=(i?ic(i,22):'')+`<span>${esc(l)}</span>`;x.onclick=()=>{s.classList.remove('show');fn()};b.append(x)});
-  s.classList.add('show')}
+  s.classList.add('show');const desk=matchMedia('(min-width:800px)').matches;s.classList.toggle('anch',desk);
+  if(desk){b.style.left=Math.max(8,Math.min(cx,innerWidth-296))+'px';b.style.top=Math.max(8,Math.min(cy,innerHeight-Math.min(b.scrollHeight,420)-12))+'px'}}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')e.target.classList.remove('show')};
 function songMenu(s){const it=[[liked(s)?'Remove from Liked Songs':'Add to Liked Songs',()=>toggleLike(s),'',liked(s)?'added':'add'],
     ['Play next',()=>qAdd(s,true),'','next'],['Add to queue',()=>qAdd(s,false),'','queue']];
@@ -198,11 +227,14 @@ const qSheet=()=>{const n=queue.slice(qi+1,qi+31).map((s,k)=>[s.title+' — '+s.
 const sleepSheet=()=>sheet('Sleep timer',[['Off',()=>sleep(0)],...[15,30,45,60].map(m=>[m+' minutes',()=>sleep(m),'','moon'])]);
 // ---------- build player UI ----------
 const ctrl=(p,z)=>`<button id="${p}shuf">${ic('shuffle',22)}</button><button id="${p}prev">${ic('prev',z)}</button><button id="${p}pp" class="pc"></button><button id="${p}next">${ic('next',z)}</button><button id="${p}rep">${ic('repeat',22)}</button>`;
-function buildUI(){
+function buildUI(){document.body.classList.add('rpon');
+  $('top').innerHTML=`<div class="logo">${ic('play',16)}</div><div class="tc"><button class="hb" id="t_home">${ic('home',24)}</button><label class="sb">${ic('search',22)}<input id="t_q" placeholder="What do you want to play?" autocomplete="off"></label></div><div style="justify-self:end"><button class="pill" id="t_add">${ic('plus',16)}Add music</button></div>`;
+  $('t_home').onclick=()=>{view='songs';openList=null;q='';render()};$('t_add').onclick=()=>$('pick').click();
+  $('t_q').oninput=e=>{q=e.target.value;if(view!=='search'||openList){view='search';openList=null;render()}else render(true)};
   $('mini').innerHTML=`<div class="art" id="m_art"></div><div class="meta"><b id="m_t"></b><span id="m_a"></span></div><button class="ic addb" id="m_add"></button><button class="pc sm" id="m_pp"></button><div class="mline"><i id="m_p"></i></div>`;
   $('bar').innerHTML=`<div class="bl"><div class="art" id="b_art"></div><div class="meta"><b id="b_t"></b><span id="b_a"></span></div><button class="ic addb" id="b_add"></button></div>
   <div class="bc"><div class="ctrls">${ctrl('b_',22)}</div><div class="bseek"><span id="b_t1">0:00</span><input type="range" class="sk" id="b_seek" min="0" max="1000" value="0"><span id="b_t2">0:00</span></div></div>
-  <div class="br"><button class="ic" id="b_q">${ic('queue',22)}</button><button class="ic" id="b_sl">${ic('moon',20)}</button>${ic('vol',20)}<input type="range" class="sk" id="b_vol" min="0" max="100" value="100" style="--p:100%"></div>`;
+  <div class="br"><button class="ic" id="b_rp">${ic('panel',20)}</button><button class="ic" id="b_q">${ic('queue',22)}</button><button class="ic" id="b_sl">${ic('moon',20)}</button>${ic('vol',20)}<input type="range" class="sk" id="b_vol" min="0" max="100" value="100" style="--p:100%"><button class="ic" id="b_fs">${ic('expand',20)}</button></div>`;
   $('np').innerHTML=`<div id="npbg"></div><div class="nptop"><button class="ic" id="n_down">${ic('down',28)}</button><div class="ctx"><span>PLAYING FROM</span><b id="n_ctx"></b></div><button class="ic" id="n_more">${ic('more',24)}</button></div>
   <div id="cover" class="art"></div><div class="info"><div class="meta"><b id="nt"></b><span id="na"></span></div><button class="ic addb" id="n_add"></button></div>
   <input type="range" class="sk" id="n_seek" min="0" max="1000" value="0" style="max-width:380px;width:100%;flex:none"><div class="times"><span id="n_t1">0:00</span><span id="n_t2">0:00</span></div>
@@ -211,7 +243,7 @@ function buildUI(){
     $(p+'shuf').onclick=()=>{shuffle=!shuffle;ui()};$(p+'rep').onclick=()=>{repeat=!repeat;ui()};
     const el=$(p+'seek');el.oninput=()=>{seeking=true;setR(el,el.value)};el.onchange=()=>{if(au.duration)au.currentTime=el.value/1000*au.duration;seeking=false}});
   $('m_pp').onclick=toggle;['m_add','b_add','n_add'].forEach(i=>$(i).onclick=()=>queue[qi]&&toggleLike(queue[qi]));
-  $('mini').onclick=e=>{if(!e.target.closest('button'))$('np').classList.add('open')};$('b_art').onclick=()=>$('np').classList.add('open');
+  $('mini').onclick=e=>{if(!e.target.closest('button'))$('np').classList.add('open')};$('b_art').onclick=()=>$('np').classList.add('open');$('b_rp').onclick=()=>document.body.classList.toggle('rpon');$('b_fs').onclick=()=>$('np').classList.add('open');
   $('main').onscroll=()=>{const y=$('main').scrollTop,t=$('topb');if(!t)return;t.style.setProperty('--o',Math.min(1,y/160));t.classList.toggle('sc',y>240)};$('n_down').onclick=()=>$('np').classList.remove('open');$('n_more').onclick=()=>queue[qi]&&songMenu(queue[qi]);
   ['b_q','n_q'].forEach(i=>$(i).onclick=qSheet);['b_sl','n_sl'].forEach(i=>$(i).onclick=sleepSheet);
   $('b_vol').oninput=e=>{au.volume=e.target.value/100;e.target.style.setProperty('--p',e.target.value+'%')};
@@ -219,51 +251,56 @@ function buildUI(){
   addEventListener('keydown',e=>{const t=e.target.tagName;if((t==='INPUT'&&e.target.type!=='range')||t==='BUTTON')return;
     if(e.code==='Space'){e.preventDefault();toggle()}else if(e.code==='ArrowRight')au.currentTime+=10;else if(e.code==='ArrowLeft')au.currentTime-=10;else if(e.key==='n')step(1);else if(e.key==='p')step(-1)})}
 function setArt(el,s,z){const u=artUrl(s);el.style.backgroundImage=u?`url('${u}')`:'';el.innerHTML=u?'':ic('note',z)}
+function rp(){const s=queue[qi],n=queue[qi+1];$('rp').innerHTML=s?`<div class="rpt">${esc(ctx)}</div><div class="art rpa" ${artStyle(s)}>${s.art?'':ic('note',80)}</div><div class="meta"><b style="font-size:24px">${esc(s.title)}</b><span style="font-size:15px;margin-top:2px">${esc(s.artist)}</span></div><div class="rpc"><b>Next in queue</b>${n?`<div class="meta" style="margin-top:8px"><b>${esc(n.title)}</b><span>${esc(n.artist)}</span></div>`:'<span class="sub2">Nothing queued</span>'}</div>`:''}
 function ui(){const s=queue[qi],pl=!au.paused;document.body.classList.toggle('paused',!pl);document.body.classList.toggle('has',!!s);
   if(!s)return;$('mini').classList.add('on');
-  if(shown!==s){shown=s;setArt($('m_art'),s,20);setArt($('b_art'),s,24);setArt($('cover'),s,80);setArt($('npbg'),s,0);tint(s).then(c=>{$('np').style.background=`linear-gradient(${c},#121212 78%)`});tint(s).then(c=>{$('mini').style.background=c});
+  if(shown!==s){shown=s;rp();setArt($('m_art'),s,20);setArt($('b_art'),s,24);setArt($('cover'),s,80);setArt($('npbg'),s,0);tint(s).then(c=>{$('np').style.background=`linear-gradient(${c},#121212 78%)`});tint(s).then(c=>{$('mini').style.background=c});
     $('n_ctx').textContent=ctx;['m_t','b_t','nt'].forEach(i=>$(i).textContent=s.title);['m_a','b_a','na'].forEach(i=>$(i).textContent=s.artist)}
   ['m_add','b_add','n_add'].forEach(i=>{$(i).innerHTML=ic(liked(s)?'added':'add',i==='n_add'?28:22);$(i).style.color=liked(s)?'#fff':''});
   ['m_pp','b_pp','n_pp'].forEach(i=>$(i).innerHTML=ic(pl?'pause':'play',i==='n_pp'?30:i==='m_pp'?20:22));
   ['b_','n_'].forEach(p=>{$(p+'shuf').classList.toggle('on',shuffle);$(p+'rep').classList.toggle('on',repeat)});
   ['b_sl','n_sl'].forEach(i=>$(i).classList.toggle('on',!!sleepT));$('cover').classList.toggle('pause',!pl);
+  if(lastPl!==pl){lastPl=pl;['m_pp','b_pp','n_pp'].forEach(i=>{const e=$(i);e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw')})}
   document.querySelectorAll('.row').forEach(r=>r.classList.toggle('cur',r.dataset.id===s.id))}
 // ---------- views ----------
 const TABS=[['songs','home','Home'],['search','search','Search'],['lists','lib','Your Library'],['create','plus','Create']];
 function nav(){const tb=([k,i,n])=>`<button data-k="${k}" class="${view===k?'on':''}">${ic(i)}<span>${n}</span></button>`;
-  $('tabs').innerHTML=TABS.map(tb).join('');
-  const nb=([k,i,n])=>`<button class="nav ${view===k?'on':''}" data-k="${k}">${ic(i)}${n}</button>`;
-  $('side').innerHTML=`<div class="sc">${TABS.slice(0,2).map(nb).join('')}</div><div class="sc grow"><div class="lh">${nb(TABS[2])}<button class="ic" id="s_new">${ic('plus',20)}</button></div>${lists.map((p,i)=>`<button class="lrow" data-sl="${i}">${lart(p,songs.find(x=>x.id===p.ids[0]))}<div class="meta"><b>${esc(p.name)}</b><span>Playlist</span></div></button>`).join('')}</div>`;
+  $('tabs').innerHTML=TABS.map(tb).join('');const ar=artists(),act=p=>openList&&view==='lists'&&openList.id===p.id?' act':'';
+  $('side').innerHTML=`<div class="sc grow"><div class="lh"><b>Your Library</b><button class="pillg" id="s_new">${ic('plus',16)}Create</button></div><div class="chips sm">${[['lists','Playlists'],['artists','Artists']].map(([k,n])=>`<button class="chip${lc===k?' on':''}" data-lc="${k}">${n}</button>`).join('')}</div>`+
+    (lc!=='artists'?lists.map((p,i)=>`<button class="lrow${act(p)}" data-sl="${i}">${lart(p,songs.find(x=>x.id===p.ids[0]))}<div class="meta"><b>${esc(p.name)}</b><span>Playlist • ${p.ids.length} songs</span></div></button>`).join(''):'')+
+    (lc!=='lists'?ar.map(([n,x],i)=>`<button class="lrow" data-sa="${i}"><div class="art circ" ${artStyle(x)}>${x.art?'':ic('note',20)}</div><div class="meta"><b>${esc(n)}</b><span>Artist</span></div></button>`).join(''):'')+`</div>`;
   document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='create')return newList();view=k;openList=null;q='';render()});
-  document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{openList=lists[+b.dataset.sl];view='lists';render()});$('s_new').onclick=newList}
+  document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{openList=lists[+b.dataset.sl];view='lists';render()});
+  document.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>goArtist(ar[+b.dataset.sa][0]));
+  document.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{lc=lc===b.dataset.lc?'':b.dataset.lc;nav()});$('s_new').onclick=newList}
 const pushH=()=>{const st=view+'|'+(openList?openList.id:'');if(hist[hi]===st)return;hist=hist.slice(0,hi+1);hist.push(st);hi++};
 function goH(d){const n=hi+d;if(n<0||n>=hist.length)return;hi=n;const[v,id]=hist[hi].split('|');view=v;openList=lists.find(l=>l.id===id)||null;navOnly=true;render();navOnly=false}
 async function newList(){const n=prompt('Playlist name');if(n?.trim()){await put('lists',{id:uid(),name:n.trim(),ids:[]});await load();view='lists';openList=null;render()}}
-const rowH=(s,i)=>`<div class="row${queue[qi]?.id===s.id?' cur':''}" data-i="${i}" data-id="${s.id}"><div class="num"><span>${i+1}</span>${ic('play',14)}</div><div class="art" ${artStyle(s)}>${s.art?'':ic('note',20)}</div><div class="meta"><b><em class="eq"><i></i><i></i><i></i></em>${esc(s.title)}</b><span>${esc(s.artist)}</span></div><div class="alb">${esc(s.album)}</div><button class="ic more" data-m="${i}">${ic('more',20)}</button></div>`;
-const TH='<div class="th"><span style="width:26px;text-align:center">#</span><span class="tt">Title</span><span class="ta">Album</span><span style="width:40px"></span></div>';
+const rowH=(s,i)=>`<div class="row${queue[qi]?.id===s.id?' cur':''}" data-i="${i}" data-id="${s.id}" style="--i:${Math.min(i,12)}"><div class="num"><span>${i+1}</span>${ic('play',14)}</div><div class="art" ${artStyle(s)}>${s.art?'':ic('note',20)}</div><div class="meta"><b><em class="eq"><i></i><i></i><i></i></em>${esc(s.title)}</b><span>${esc(s.artist)}</span></div><div class="alb">${esc(s.album)}</div><div class="dt">${ago(s.added)}</div><div class="du">${s.dur?fmt(s.dur):''}</div><button class="ic more" data-m="${i}">${ic('more',20)}</button></div>`;
+const TH='<div class="th"><span style="width:26px;text-align:center">#</span><span class="tt">Title</span><span class="ta">Album</span><span class="td">Date added</span><span class="tu">'+ic('clock',16)+'</span><span style="width:40px"></span></div>';
 const songRows=l=>l.map(rowH).join('');
 function bindRows(l){document.querySelectorAll('.row').forEach(r=>r.onclick=e=>{const m=e.target.closest('.more');if(m)return songMenu(l[+m.dataset.m]);play(l,+r.dataset.i,openList&&view==='lists'?openList.name:'Your Library')})}
 const lart=(l,f)=>l.id==='liked'?`<div class="art liked">${ic('added',24)}</div>`:`<div class="art" ${artStyle(f)}>${f?.art?'':ic('note',22)}</div>`;
 const shufPlay=l=>{if(l.length){shuffle=true;play(l,Math.floor(Math.random()*l.length))}};
 function render(keep){if(!keep&&!navOnly)pushH();nav();const m=$('main'),sc=m.scrollTop;let h='';
-  if(!keep){m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}m.style.background='';
+  if(!keep){m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}else m.classList.remove('in');m.style.background='';
   const addBtn=`<button class="pill" id="add">${ic('plus',18)}Add music</button>`;
   if(view==='songs'){const hr=new Date().getHours(),hi=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-    const l=[...songs].sort((a,b)=>a.title.localeCompare(b.title)),lt=[...songs].sort((a,b)=>b.added-a.added),A=chip!=='songs',B=chip!=='lists';
-    h=`<div class="chips">${[['all','All'],['lists','Playlists'],['songs','Songs']].map(([k,n])=>`<button class="chip${chip===k?' on':''}" data-c="${k}">${n}</button>`).join('')}</div><h2 class="big">${hi}</h2>`+
+    const l=[...songs].sort((a,b)=>a.title.localeCompare(b.title)),lt=[...songs].sort((a,b)=>b.added-a.added),A=chip!=='songs',B=chip!=='lists',ar=artists();
+    h=`<h2 class="big hh">${hi}</h2><div class="chips">${[['all','All'],['lists','Playlists'],['songs','Songs']].map(([k,n])=>`<button class="chip${chip===k?' on':''}" data-c="${k}">${n}</button>`).join('')}</div>`+
       (A?`<div class="quick">${lists.slice(0,6).map((p,i)=>`<button data-q="${i}">${lart(p,songs.find(x=>x.id===p.ids[0]))}<span>${esc(p.name)}</span><span class="fab">${ic('play',20)}</span></button>`).join('')}</div>`:'')+
-      (B&&lt.length?`<h3 class="sec">Recently added</h3><div class="shelf">${lt.slice(0,12).map((x,i)=>`<button class="card" data-s="${i}"><div class="cw"><div class="art" ${artStyle(x)}>${x.art?'':ic('note',40)}</div><span class="fab">${ic('play',22)}</span></div><b>${esc(x.title)}</b><span class="sub">${esc(x.artist)}</span></button>`).join('')}</div>`:'')+
-      (B?`<div class="bar" style="margin-top:26px">${addBtn}${l.length?`<button class="ghost" id="shufall">${ic('shuffle',18)}Shuffle all</button>`:''}</div><h3 class="sec" style="margin-top:6px">All songs</h3>${l.length?TH:''}`+
-      (l.length?songRows(l):`<div class="empty">Your library is empty.<br>Tap Add music and choose MP3 files from your device.</div>`):'')+`<div class="ver">Wayfarer v5</div>`;
+      (B&&lt.length?`<div class="sh"><h3 class="sec">Recently added</h3><button class="sa" data-c="songs">Show all</button></div><div class="shelf">${lt.slice(0,12).map((x,i)=>`<button class="card" data-s="${i}"><div class="cw"><div class="art" ${artStyle(x)}>${x.art?'':ic('note',40)}</div><span class="fab">${ic('play',22)}</span></div><b>${esc(x.title)}</b><span class="sub">${esc(x.artist)}</span></button>`).join('')}</div>`:'')+
+      (B&&ar.length?`<div class="sh"><h3 class="sec">Your artists</h3></div><div class="shelf">${ar.slice(0,12).map(([n,x],i)=>`<button class="card circ" data-sa2="${i}"><div class="cw"><div class="art" ${artStyle(x)}>${x.art?'':ic('note',40)}</div></div><b>${esc(n)}</b><span class="sub">Artist</span></button>`).join('')}</div>`:'')+(B?`<div class="bar" style="margin-top:26px">${addBtn}${l.length?`<button class="ghost" id="shufall">${ic('shuffle',18)}Shuffle all</button>`:''}</div><h3 class="sec" style="margin-top:6px">All songs</h3>${l.length?TH:''}`+
+      (l.length?songRows(l):`<div class="empty">Your library is empty.<br>Tap Add music and choose MP3 files from your device.</div>`):'')+`<div class="ver">Wayfarer v6</div>`;
     m.innerHTML=h;bindRows(l);
     document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{chip=b.dataset.c;render(true)});
     document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{openList=lists[+b.dataset.q];view='lists';render()});
-    document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>play(lt,+b.dataset.s));
+    document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>play(lt,+b.dataset.s));document.querySelectorAll('[data-sa2]').forEach(b=>b.onclick=()=>goArtist(ar[+b.dataset.sa2][0]));
     if($('shufall'))$('shufall').onclick=()=>shufPlay(l)}
   else if(view==='search'){const GR=['#5a5a5a,#2b2b2b','#808080,#3a3a3a','#3d3d3d,#151515','#707070,#262626','#6a6a6a,#333','#4a4a4a,#1c1c1c'];
-    m.innerHTML=`<h2 class="big">Search</h2><input class="s" id="q" placeholder="What do you want to play?" value="${esc(q)}"><div id="res"></div>`;
-    const draw=()=>{const r=$('res');if(!q){const ar=[...new Set(songs.map(s=>s.artist))].sort();
-      r.innerHTML=ar.length?`<h3 class="sec" style="margin-top:6px">Browse all</h3><div class="tiles">${ar.map((a,i)=>`<button class="tile" data-a="${i}" style="background:linear-gradient(135deg,${GR[i%GR.length]})">${esc(a)}</button>`).join('')}</div>`:`<div class="empty">Add music to search it here.</div>`;
+    m.innerHTML=`<h2 class="big hh">Search</h2><input class="s" id="q" placeholder="What do you want to play?" value="${esc(q)}"><div id="res"></div>`;
+    const draw=()=>{const r=$('res');if(!q){const am=new Map(artists()),ar=[...am.keys()];
+      r.innerHTML=ar.length?`<h3 class="sec" style="margin-top:6px">Browse all</h3><div class="tiles">${ar.map((a,i)=>`<button class="tile" data-a="${i}" style="background:linear-gradient(135deg,${GR[i%GR.length]})">${esc(a)}${am.get(a).art?`<i class="tr" style="background-image:url('${artUrl(am.get(a))}')"></i>`:''}</button>`).join('')}</div>`:`<div class="empty">Add music to search it here.</div>`;
       r.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{q=ar[+b.dataset.a];$('q').value=q;draw()});return}
       const l=songs.filter(s=>(s.title+s.artist+s.album).toLowerCase().includes(q.toLowerCase()));r.innerHTML=l.length?songRows(l):`<div class="empty">No matches.</div>`;bindRows(l)};
     $('q').oninput=e=>{q=e.target.value;draw()};draw()}
@@ -280,7 +317,7 @@ function render(keep){if(!keep&&!navOnly)pushH();nav();const m=$('main'),sc=m.sc
       ['Delete playlist',async()=>{if(confirm('Delete this playlist? Songs stay in your library.')){await del('lists',openList.id);openList=null;await load();render()}},'del','trash']])}
   const a=$('add');if(a)a.onclick=()=>$('pick').click();m.scrollTop=keep?sc:0;const pl=openList&&view==='lists';
   m.insertAdjacentHTML('afterbegin',`<div class="topb" id="topb"><button class="circ" id="tb_b" ${hi>0?'':'disabled'}>${ic('back',18)}</button><button class="circ" id="tb_f" ${hi<hist.length-1?'':'disabled'}><span style="display:flex;transform:rotate(180deg)">${ic('back',18)}</span></button>${pl?`<button class="pc sm tbp" id="tbp">${ic('play',18)}</button><span class="tbt">${esc(openList.name)}</span>`:''}</div>`);
-  $('tb_b').onclick=()=>goH(-1);$('tb_f').onclick=()=>goH(1);if($('tbp'))$('tbp').onclick=()=>$('pl')&&$('pl').click();m.onscroll();ui()}
+  $('tb_b').onclick=()=>goH(-1);$('tb_f').onclick=()=>goH(1);if($('tbp'))$('tbp').onclick=()=>$('pl')&&$('pl').click();m.onscroll();if($('t_q')&&document.activeElement!==$('t_q'))$('t_q').value=view==='search'?q:'';ui()}
 $('pick').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
 async function load(){songs=await all('songs');const ls=await all('lists');
   if(!ls.find(l=>l.id==='liked')){const l={id:'liked',name:'Liked Songs',ids:[]};await put('lists',l);ls.push(l)}
